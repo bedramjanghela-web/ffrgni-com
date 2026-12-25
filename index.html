@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ffrgni.com — Minecraft A to Z Guide (Hindi)</title>
+  <meta name="description" content="ffrgni.com par Minecraft ke baare mein A to Z jankari: kisne banaya, history, game modes, dimensions, mobs, crafting aur tips." />
+  <style>
+    :root {
+      --sky: #87ceeb;
+      --grass: #559e2e;
+      --grass-dark: #3d7520;
+      --dirt: #7a5230;
+      --dirt-dark: #583a20;
+      --stone: #7d7d7d;
+      --stone-dark: #4a4a4a;
+      --obsidian: #18141f;
+      --obsidian-card: #221d2b;
+      --diamond: #3fe6d0;
+      --gold: #f5c542;
+      --redstone: #e03c28;
+      --bg: #141714;
+      --surface: #1f241f;
+      --surface-alt: #282f28;
+      --text: #f4f5ef;
+      --text-muted: #b8bfb2;
+      --border: #3a443a;
+    }
+
+    body.day-mode {
+      --bg: #eef5e8;
+      --surface: #ffffff;
+      --surface-alt: #e2ebd9;
+      --text: #1c221b;
+      --text-muted: #4b5748;
+      --border: #b8c9ae;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Blocky Minecraft-style bevel utility */
+    .mc-box {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .mc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 3px solid #111;
+      background: var(--grass);
+      color: #ffffff;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,0.28), inset 0 -4px 0 var(--grass-dark), 0 4px 0 rgba(0,0,0,0.4);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .mc-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .mc-btn:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 2px 0 rgba(0,0,0,0.4);
+    }
+
+    .mc-btn-stone {
+      background: var(--stone);
+      box-shadow: inset 0 3px 0 rgba(255,255,255,0.25), inset 0 -4px 0 var(--stone-dark), 0 4px 0 rgba(0,0,0,0.4);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--dirt-dark);
+      border-bottom: 5px solid var(--grass);
+      color: #fff;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* CSS Pixel Grass Block Icon */
+    .grass-block {
+      width: 34px;
+      height: 34px;
+      border: 2px solid #111;
+      background: linear-gradient(to bottom, var(--grass) 0%, var(--grass) 34%, var(--grass-dark) 34%, var(--grass-dark) 42%, var(--dirt) 42%, var(--dirt) 100%);
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #e6ece2;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      background: linear-gradient(180deg, rgba(85, 158, 46, 0.16) 0%, transparent 100%);
+      border-bottom: 4px solid var(--border);
+    }
+
+    .satish-banner {
+      text-align: center;
+      padding: 28px 20px;
+      margin-bottom: 40px;
+      background: var(--dirt-dark);
+      border: 4px solid #111;
+      box-shadow: inset 0 6px 0 var(--grass), 0 8px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .satish-title {
+      font-size: clamp(3.4rem, 9vw, 6rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--gold);
+      text-shadow: 4px 4px 0 #111, 0 8px 0 rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.04em;
+    }
+
+    .satish-sub {
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #e6ece2;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--dirt);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border: 2px solid #111;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.3rem);
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .highlight {
+      color: var(--grass);
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 56ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .fact-card {
+      padding: 24px;
+    }
+
+    .fact-card h3 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 2px dashed var(--border);
+      font-size: 0.94rem;
+    }
+
+    .fact-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .fact-label {
+      color: var(--text-muted);
+    }
+
+    .fact-val {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 4px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 62ch;
+    }
+
+    /* Creator & History Timeline */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .info-card {
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--diamond);
+    }
+
+    body.day-mode .info-card h3 {
+      color: var(--grass-dark);
+    }
+
+    .info-card p, .info-card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Interactive Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 3px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--grass);
+      color: #fff;
+      border-color: #111;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Interactive Block Inspector */
+    .block-lab {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .block-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .block-tile {
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      border: 3px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .block-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .block-tile.selected {
+      border-color: var(--diamond);
+      background: var(--surface-alt);
+    }
+
+    .swatch {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 10px;
+      border: 2px solid #111;
+    }
+
+    .block-detail {
+      padding: 26px;
+    }
+
+    .block-detail h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+
+    body.day-mode .block-detail h3 {
+      color: var(--dirt-dark);
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* A to Z Accordion / Glossary */
+    .az-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .az-search {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 16px;
+      font: inherit;
+      font-size: 0.96rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 3px solid var(--border);
+    }
+
+    .az-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .az-item {
+      padding: 18px 20px;
+    }
+
+    .az-item.hidden {
+      display: none;
+    }
+
+    .az-letter {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      line-height: 26px;
+      text-align: center;
+      font-weight: 900;
+      background: var(--grass);
+      color: #fff;
+      border: 2px solid #111;
+      margin-right: 10px;
+    }
+
+    .az-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .az-desc {
+      margin-top: 8px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz */
+    .quiz-box {
+      padding: 28px;
+      max-width: 720px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 3px solid var(--border);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--gold);
+    }
+
+    .quiz-feedback {
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 24px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      background: var(--dirt-dark);
+      color: #e6ece2;
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3, .tab-panel.active, .block-lab, .az-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--dirt-dark);
+        border-bottom: 4px solid var(--grass);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="grass-block" aria-hidden="true"></span>
+        <span>ffrgni.com</span>
+      </a>
+
+      <nav id="mainNav" aria-label="Primary Navigation">
+        <a href="#creator">Kisne Banaya</a>
+        <a href="#modes">Modes &amp; Duniya</a>
+        <a href="#blocks">Blocks Guide</a>
+        <a href="#atoz">A to Z</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="modeToggle" class="mc-btn mc-btn-stone" type="button">Day / Night</button>
+        <button id="mobileMenuBtn" class="mc-btn mc-btn-stone mobile-toggle" type="button">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="satish-banner">
+          <h1 class="satish-title">सतीश</h1>
+          <p class="satish-sub">ffrgni.com • Minecraft World mein Aapka Swagat Hai</p>
+        </div>
+      </div>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">ffrgni.com • Complete Minecraft World</span>
+          <h2 style="font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.15; font-weight: 900; margin-bottom: 18px;"><span class="highlight">Minecraft</span> ki A to Z Jankari — Ek Blocky Duniya!</h2>
+          <p class="hero-desc">
+            Janiye duniya ke sabse mashhoor sandbox game <strong>Minecraft</strong> ko kisne banaya, iska naam kaise pada, aur iske sabhi Modes, Dimensions, Mobs aur Crafting ke raaz — sab kuch aasan Hindi mein.
+          </p>
+          <div class="hero-cta">
+            <a href="#creator" class="mc-btn">Creator &amp; History Padhein</a>
+            <a href="#atoz" class="mc-btn mc-btn-stone">A to Z Guide Dekhein</a>
+          </div>
+        </div>
+
+        <aside class="mc-box fact-card">
+          <h3>Quick Game Facts</h3>
+          <div class="fact-row">
+            <span class="fact-label">Game Ka Naam</span>
+            <span class="fact-val">Minecraft</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Purana Naam</span>
+            <span class="fact-val">Cave Game (2009)</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Creator (Kisne Banaya)</span>
+            <span class="fact-val">Markus "Notch" Persson</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Company / Studio</span>
+            <span class="fact-val">Mojang Studios</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Full Release</span>
+            <span class="fact-val">18 November 2011</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Parent Company</span>
+            <span class="fact-val">Microsoft (2014 se)</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="creator">
+      <div class="container">
+        <h2 class="section-title">Minecraft Kisne Banaya aur Naam Kaise Pada?</h2>
+        <p class="section-sub">Ek akele developer ke chhote se experiment se duniya ka sabse bada video game banne ki kahani.</p>
+
+        <div class="grid-2">
+          <article class="mc-box info-card">
+            <h3>1. Creator: Markus "Notch" Persson</h3>
+            <p>
+              Minecraft ko Sweden ke programmer <strong>Markus Persson</strong> (jinhe gaming ki duniya mein <strong>"Notch"</strong> kaha jata hai) ne May 2009 mein banaya tha. Unhone sirf 6 dinon mein iska pehla playable version taiyar kiya tha.
+            </p>
+            <ul>
+              <li><strong>Pehla Naam:</strong> Shuruat mein iska naam <em>"Cave Game"</em> tha.</li>
+              <li><strong>Naya Naam:</strong> Baad mein ek player ke sujhav par iska naam <strong>Minecraft</strong> (Mine + Craft) rakha gaya — kyunki ismein khudai (Mining) aur cheezein banana (Crafting) mukhya hai.</li>
+            </ul>
+          </article>
+
+          <article class="mc-box info-card">
+            <h3>2. Mojang Studios aur Microsoft</h3>
+            <p>
+              Game ko aage badhane ke liye Notch ne <strong>Mojang Studios</strong> ki sthapna ki. 2011 mein full version aane ke baad <strong>Jens "Jeb" Bergensten</strong> iske lead developer bane.
+            </p>
+            <ul>
+              <li><strong>2014 Deal:</strong> Microsoft ne Mojang aur Minecraft ko <strong>$2.5 Billion</strong> mein kharid liya.</li>
+              <li><strong>Editions:</strong> Aaj yeh <em>Java Edition</em> (PC) aur <em>Bedrock Edition</em> (Mobile, PC, Xbox, PlayStation, Switch) mein khela jata hai.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modes">
+      <div class="container">
+        <h2 class="section-title">Game Modes, Dimensions aur Mobs</h2>
+        <p class="section-sub">Neeche diye tabs par click karke Minecraft ke alag-alag hisson ko samjhein.</p>
+
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab="tab-modes" type="button">Game Modes</button>
+          <button class="tab-btn" data-tab="tab-dims" type="button">3 Dimensions</button>
+          <button class="tab-btn" data-tab="tab-mobs" type="button">Mobs (Jeev)</button>
+        </div>
+
+        <div id="tab-modes" class="tab-panel active">
+          <article class="mc-box info-card">
+            <h3>Survival Mode</h3>
+            <p>Aapko khud lakdi, patthar aur khana ikattha karna hota hai, ghar banana hota hai aur raat ke monsters se bachna hota hai.</p>
+          </article>
+          <article class="mc-box info-card">
+            <h3>Creative Mode</h3>
+            <p>Unlimited blocks aur udne (fly) ki shakti milti hai. Aap bina kisi khatre ke bade mahal, shehar ya redstone machines bana sakte hain.</p>
+          </article>
+          <article class="mc-box info-card">
+            <h3>Hardcore &amp; Adventure</h3>
+            <p><strong>Hardcore</strong> mein sirf ek zindagi milti hai (marne par world khatam). <strong>Adventure</strong> custom maps khelne ke liye hota hai.</p>
+          </article>
+        </div>
+
+        <div id="tab-dims" class="tab-panel">
+          <article class="mc-box info-card">
+            <h3>Overworld</h3>
+            <p>Yeh aapki shuruati duniya hai — jahan ped, pahad, samundar, gaon (Villages) aur alag-alag biomes hote hain.</p>
+          </article>
+          <article class="mc-box info-card">
+            <h3>The Nether</h3>
+            <p>Obsidian portal se jaane wali aag aur lava ki khatarnak duniya. Yahan Blaze, Ghast aur Netherite milta hai.</p>
+          </article>
+          <article class="mc-box info-card">
+            <h3>The End</h3>
+            <p>Aakhiri dimension jahan game ka final boss <strong>Ender Dragon</strong> rehta hai. Ise harane par End Cities aur Elytra milte hain.</p>
+          </article>
+        </div>
+
+        <div id="tab-mobs" class="tab-panel">
+          <article class="mc-box info-card">
+            <h3>Passive Mobs (Shant)</h3>
+            <p>Cow, Sheep, Pig, Chicken aur Villagers — yeh aapko nuksan nahi pahunchate, balki khana aur trade dete hain.</p>
+          </article>
+          <article class="mc-box info-card">
+            <h3>Neutral Mobs</h3>
+            <p>Enderman, Wolf aur Iron Golem — jab tak aap inhe chhedte nahi, yeh shaant rehte hain.</p>
+          </article>
+          <article class="mc-box info-card">
+            <h3>Hostile Mobs (Khatarnak)</h3>
+            <p>Creeper (jo phat jata hai), Zombie, Skeleton, Spider aur Warden — yeh andhere mein attack karte hain.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="blocks">
+      <div class="container">
+        <h2 class="section-title">Interactive Block Encyclopedia</h2>
+        <p class="section-sub">Kisi bhi block par click karein aur uska kaam aur khaasiyat jaanein.</p>
+
+        <div class="block-lab">
+          <div class="block-grid">
+            <button class="block-tile selected" data-block="grass" type="button">
+              <div class="swatch" style="background: linear-gradient(to bottom, #559e2e 45%, #7a5230 45%);"></div>
+              Grass Block
+            </button>
+            <button class="block-tile" data-block="diamond" type="button">
+              <div class="swatch" style="background: #3fe6d0;"></div>
+              Diamond Ore
+            </button>
+            <button class="block-tile" data-block="obsidian" type="button">
+              <div class="swatch" style="background: #231833;"></div>
+              Obsidian
+            </button>
+            <button class="block-tile" data-block="redstone" type="button">
+              <div class="swatch" style="background: #e03c28;"></div>
+              Redstone
+            </button>
+            <button class="block-tile" data-block="tnt" type="button">
+              <div class="swatch" style="background: linear-gradient(to bottom, #d93829 35%, #f0f0f0 35%, #f0f0f0 65%, #d93829 65%);"></div>
+              TNT
+            </button>
+            <button class="block-tile" data-block="crafting" type="button">
+              <div class="swatch" style="background: #a87544;"></div>
+              Crafting Table
+            </button>
+          </div>
+
+          <div id="blockDetail" class="mc-box block-detail">
+            <h3>Grass Block</h3>
+            <p>Minecraft ki pehchan! Overworld ki zameen isi block se bani hoti hai. Is par ped, phool aur faslein ugti hain.</p>
+            <div class="detail-meta">
+              <span class="badge">Tool: Shovel</span>
+              <span class="badge">Rarity: Bahut Aam</span>
+              <span class="badge">Use: Farming &amp; Building</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atoz">
+      <div class="container">
+        <h2 class="section-title">Minecraft A to Z Dictionary</h2>
+        <p class="section-sub">A se lekar Z tak Minecraft ke sabse zaroori shabd — search box se turant dhundhein.</p>
+
+        <div class="az-controls">
+          <input id="azSearch" class="az-search" type="search" placeholder="Search karein (jaise: Creeper, Nether, Redstone, Warden)..." />
+        </div>
+
+        <div id="azGrid" class="az-grid">
+          <article class="mc-box az-item"><span class="az-letter">A</span><span class="az-title">Ancient Debris</span><p class="az-desc">Nether mein milne wala sabse durlabh ore, jisse Netherite armor aur tools bante hain.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">B</span><span class="az-title">Biome</span><p class="az-desc">Alag-alag mausam aur ilake jaise Jungle, Desert, Snowy Plains aur Cherry Grove.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">C</span><span class="az-title">Creeper</span><p class="az-desc">Hara monster jo bina aawaz ke paas aakar "Sssss..." karta hai aur phat jata hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">D</span><span class="az-title">Diamond</span><p class="az-desc">Deep caves mein milne wala neela gem, jisse mazboot talwar aur pickaxe banti hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">E</span><span class="az-title">Elytra</span><p class="az-desc">End City mein milne wale pankh, jinse player aasman mein ud sakta hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">F</span><span class="az-title">Furnace</span><p class="az-desc">Kachha khana pakane aur Iron/Gold ore pighlane ke kaam aata hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">G</span><span class="az-title">Ghast</span><p class="az-desc">Nether mein udne wala safed mob jo aag ke gole (fireballs) phenkta hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">H</span><span class="az-title">Hardcore</span><p class="az-desc">Sabse mushkil mode jahan sirf 1 life hoti hai aur respawn nahi milta.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">I</span><span class="az-title">Iron Golem</span><p class="az-desc">Gaon (Village) ka rakshak, jo villagers ko zombies se bachata hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">J</span><span class="az-title">Java Edition</span><p class="az-desc">PC ke liye original Minecraft version, jo mods aur custom servers ke liye mashhoor hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">K</span><span class="az-title">Kelp</span><p class="az-desc">Samundar ke andar ugne wala paudha, jise sukhakar khana aur fuel banaya jata hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">L</span><span class="az-title">Lava</span><p class="az-desc">Garam pighla patthar, jo paani se milkar Obsidian bana deta hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">M</span><span class="az-title">Mojang Studios</span><p class="az-desc">Woh company jisne Minecraft banaya aur lagatar naye updates laati hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">N</span><span class="az-title">Nether Portal</span><p class="az-desc">Obsidian se bana darwaza jo Overworld ko Nether se jodta hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">O</span><span class="az-title">Overworld</span><p class="az-desc">Main duniya jahan har naya player apna safar shuru karta hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">P</span><span class="az-title">Pickaxe</span><p class="az-desc">Patthar aur keemti ores todne ka sabse zaroori hathiyar (tool).</p></article>
+          <article class="mc-box az-item"><span class="az-letter">Q</span><span class="az-title">Quartz</span><p class="az-desc">Nether mein milne wala safed ore, jo Redstone machines aur ghar sajane mein kaam aata hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">R</span><span class="az-title">Redstone</span><p class="az-desc">Minecraft ki bijli! Isse automatic darwaze, farms aur machines banti hain.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">S</span><span class="az-title">Stronghold</span><p class="az-desc">Zameen ke neeche bana purana qila jahan End Portal chhupa hota hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">T</span><span class="az-title">Torch</span><p class="az-desc">Roshni karne ke liye mashal, jo andhere mein monsters ko spawn hone se rokti hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">U</span><span class="az-title">Undying (Totem)</span><p class="az-desc">Ek jaadui totem jo marne ke waqt player ko ek baar bacha leta hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">V</span><span class="az-title">Villager</span><p class="az-desc">Gaon mein rehne wale log jinse aap Emeralds ke badle cheezein trade kar sakte hain.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">W</span><span class="az-title">Warden</span><p class="az-desc">Deep Dark ka andha par behad khatarnak boss jo aawaz sunkar attack karta hai.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">X</span><span class="az-title">XP (Experience)</span><p class="az-desc">Hare orbs jo tools ko Enchant (jaadui shakti dena) karne ke kaam aate hain.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">Y</span><span class="az-title">Y-Level</span><p class="az-desc">Zameen ki gehrai naapne ka number — Diamonds aksar Y = -58 ke aas-paas milte hain.</p></article>
+          <article class="mc-box az-item"><span class="az-letter">Z</span><span class="az-title">Zombie</span><p class="az-desc">Raat ko nikalne wala hara monster jo dhoop aate hi jalne lagta hai.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" style="border-bottom: none;">
+      <div class="container">
+        <h2 class="section-title">Mini Minecraft Quiz</h2>
+        <p class="section-sub">Apna knowledge test karein!</p>
+
+        <div class="mc-box quiz-box">
+          <h3 id="quizQ">Sawal 1: Minecraft ko sabse pehle kisne banaya tha?</h3>
+          <div id="quizOpts" class="quiz-options"></div>
+          <p id="quizFeedback" class="quiz-feedback"></p>
+          <button id="nextQuizBtn" class="mc-btn mc-btn-stone" type="button">Agla Sawal</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 <strong>ffrgni.com</strong> — Minecraft A to Z Hindi Portal</span>
+      <span>Built for ffrgni.com</span>
+    </div>
+  </footer>
+
+  <script>
+    // Day / Night toggle
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('day-mode');
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mainNav = document.getElementById('mainNav');
+    mobileMenuBtn.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+    mainNav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        tabPanels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Interactive Block Encyclopedia
+    const blocksData = {
+      grass: {
+        title: 'Grass Block',
+        desc: 'Minecraft ki pehchan! Overworld ki zameen isi block se bani hoti hai. Is par ped, phool aur faslein ugti hain.',
+        tool: 'Tool: Shovel',
+        rarity: 'Rarity: Bahut Aam',
+        use: 'Use: Farming & Building'
+      },
+      diamond: {
+        title: 'Diamond Ore',
+        desc: 'Gahri gufaon (Y = -58 ke paas) mein milne wala keemti neela ore. Isse sabse mazboot tools aur armor bante hain.',
+        tool: 'Tool: Iron Pickaxe+',
+        rarity: 'Rarity: Rare',
+        use: 'Use: Armor & Enchanting'
+      },
+      obsidian: {
+        title: 'Obsidian',
+        desc: 'Jab paani garam Lava par girta hai tab Obsidian banta hai. Yeh behad sakht hota hai aur Nether Portal banane mein kaam aata hai.',
+        tool: 'Tool: Diamond Pickaxe+',
+        rarity: 'Rarity: Uncommon',
+        use: 'Use: Nether Portal'
+      },
+      redstone: {
+        title: 'Redstone',
+        desc: 'Minecraft ki bijli! Redstone dust aur repeaters ki madad se aap secret doors, traps aur automatic farms bana sakte hain.',
+        tool: 'Tool: Iron Pickaxe+',
+        rarity: 'Rarity: Common Deep',
+        use: 'Use: Machines & Circuits'
+      },
+      tnt: {
+        title: 'TNT',
+        desc: 'Gunpowder aur Sand se banne wala explosive block. Redstone ya Flint and Steel se jalane par bada dhamaka karta hai.',
+        tool: 'Tool: Any (Instant)',
+        rarity: 'Rarity: Crafted',
+        use: 'Use: Mining & Traps'
+      },
+      crafting: {
+        title: 'Crafting Table',
+        desc: '4 wooden planks se banne wala sabse zaroori block. Iske 3x3 grid ke bina aap bade tools aur armor nahi bana sakte.',
+        tool: 'Tool: Axe',
+        rarity: 'Rarity: Essential',
+        use: 'Use: 3x3 Crafting'
+      }
+    };
+
+    const blockTiles = document.querySelectorAll('.block-tile');
+    const blockDetail = document.getElementById('blockDetail');
+    blockTiles.forEach((tile) => {
+      tile.addEventListener('click', () => {
+        blockTiles.forEach((t) => t.classList.remove('selected'));
+        tile.classList.add('selected');
+        const info = blocksData[tile.dataset.block];
+        blockDetail.innerHTML = `
+          <h3>${info.title}</h3>
+          <p>${info.desc}</p>
+          <div class="detail-meta">
+            <span class="badge">${info.tool}</span>
+            <span class="badge">${info.rarity}</span>
+            <span class="badge">${info.use}</span>
+          </div>
+        `;
+      });
+    });
+
+    // A-Z Search Filter
+    const azSearch = document.getElementById('azSearch');
+    const azItems = document.querySelectorAll('.az-item');
+    azSearch.addEventListener('input', () => {
+      const q = azSearch.value.trim().toLowerCase();
+      azItems.forEach((item) => {
+        const text = item.textContent.toLowerCase();
+        item.classList.toggle('hidden', !text.includes(q));
+      });
+    });
+
+    // Mini Quiz
+    const quizData = [
+      {
+        q: 'Sawal 1: Minecraft ko sabse pehle kisne banaya tha?',
+        opts: ['Markus "Notch" Persson', 'Elon Musk', 'Bill Gates', 'Steve Jobs'],
+        ans: 0
+      },
+      {
+        q: 'Sawal 2: 2009 mein shuruat mein Minecraft ka naam kya tha?',
+        opts: ['Block World', 'Cave Game', 'Pixel Craft', 'Mine Land'],
+        ans: 1
+      },
+      {
+        q: 'Sawal 3: Nether Portal banane ke liye kaunsa block lagta hai?',
+        opts: ['Sand', 'Cobblestone', 'Obsidian', 'Glass'],
+        ans: 2
+      }
+    ];
+
+    let qIdx = 0;
+    const quizQ = document.getElementById('quizQ');
+    const quizOpts = document.getElementById('quizOpts');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const nextQuizBtn = document.getElementById('nextQuizBtn');
+
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      quizQ.textContent = item.q;
+      quizFeedback.textContent = '';
+      quizOpts.innerHTML = '';
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          if (i === item.ans) {
+            quizFeedback.textContent = 'Sahi jawab! (+10 XP)';
+            quizFeedback.style.color = '#3fe6d0';
+          } else {
+            quizFeedback.textContent = `Galat! Sahi jawab hai: ${item.opts[item.ans]}`;
+            quizFeedback.style.color = '#e03c28';
+          }
+        });
+        quizOpts.appendChild(btn);
+      });
+    }
+
+    nextQuizBtn.addEventListener('click', () => {
+      qIdx = (qIdx + 1) % quizData.length;
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
