@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Bigg Boss House 16:9 — MC Stan vs Yash D Comedy Game</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #09090b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      color: #f8fafc;
+    }
+
+    .stage-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #09090b;
+    }
+
+    .game-frame {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      background: #141110;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Overlaid Top HUD */
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .hud-box {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      background: rgba(15, 13, 12, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      border-radius: 8px;
+      font-size: clamp(11px, 1.3vw, 14px);
+      font-weight: 700;
+    }
+
+    .hud-box span {
+      color: #facc15;
+    }
+
+    .chaos-track {
+      width: clamp(70px, 10vw, 130px);
+      height: 10px;
+      background: #27272a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .chaos-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #facc15, #ef4444);
+      transition: width 0.2s ease;
+    }
+
+    .fs-btn {
+      pointer-events: auto;
+      padding: 6px 10px;
+      background: rgba(15, 13, 12, 0.8);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: clamp(11px, 1.2vw, 13px);
+      cursor: pointer;
+    }
+
+    /* Overlaid Bottom Controls (Inside 16:9 Screen) */
+    .hud-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    /* On-Screen D-Pad */
+    .dpad {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(3, clamp(34px, 4.4vw, 48px));
+      grid-template-rows: repeat(3, clamp(34px, 4.4vw, 48px));
+      gap: 4px;
+      opacity: 0.9;
+    }
+
+    .dpad-btn {
+      background: rgba(20, 20, 24, 0.72);
+      color: #f8fafc;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      font-size: clamp(13px, 1.6vw, 18px);
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      touch-action: none;
+    }
+
+    .dpad-btn:active, .dpad-btn.active {
+      background: rgba(234, 179, 8, 0.85);
+      color: #111;
+    }
+
+    .dpad-empty {
+      visibility: hidden;
+    }
+
+    /* Overlaid Action Buttons */
+    .actions {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 8px;
+    }
+
+    .act-btn {
+      padding: clamp(8px, 1.1vw, 12px) clamp(10px, 1.5vw, 16px);
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      font: inherit;
+      font-weight: 800;
+      font-size: clamp(11px, 1.25vw, 14px);
+      cursor: pointer;
+      color: #fff;
+      backdrop-filter: blur(4px);
+      transition: transform 0.1s ease;
+    }
+
+    .act-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-stop { background: rgba(22, 163, 74, 0.86); }
+    .btn-chai { background: rgba(2, 132, 199, 0.86); }
+    .btn-salman { background: rgba(234, 179, 8, 0.92); color: #111; }
+    .btn-reset { background: rgba(39, 39, 42, 0.86); }
+  </style>
+</head>
+<body>
+  <div class="stage-wrapper" id="stageWrapper">
+    <div class="game-frame">
+      <canvas id="game" width="1280" height="720"></canvas>
+
+      <div class="hud-top">
+        <div class="hud-box">
+          <div>BIGG BOSS</div>
+          <div>|</div>
+          <div>Score: <span id="scoreVal">0</span></div>
+          <div>|</div>
+          <div>Hungama:</div>
+          <div class="chaos-track"><div id="chaosFill" class="chaos-fill"></div></div>
+        </div>
+
+        <button id="fsBtn" class="fs-btn" type="button">⛶ Fullscreen</button>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="dpad" aria-label="Move Character">
+          <div class="dpad-empty"></div>
+          <button class="dpad-btn" data-dir="up" type="button">▲</button>
+          <div class="dpad-empty"></div>
+          <button class="dpad-btn" data-dir="left" type="button">◀</button>
+          <div class="dpad-empty"></div>
+          <button class="dpad-btn" data-dir="right" type="button">▶</button>
+          <div class="dpad-empty"></div>
+          <button class="dpad-btn" data-dir="down" type="button">▼</button>
+          <div class="dpad-empty"></div>
+        </div>
+
+        <div class="actions">
+          <button id="stopBtn" class="act-btn btn-stop" type="button">Rukwao! (Stop)</button>
+          <button id="chaiBtn" class="act-btn btn-chai" type="button">Chai Pilao</button>
+          <button id="salmanBtn" class="act-btn btn-salman" type="button">Salman Entry!</button>
+          <button id="resetBtn" class="act-btn btn-reset" type="button">Naya Round</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+
+    const scoreVal = document.getElementById('scoreVal');
+    const chaosFill = document.getElementById('chaosFill');
+    const fsBtn = document.getElementById('fsBtn');
+    const stageWrapper = document.getElementById('stageWrapper');
+
+    fsBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        stageWrapper.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    const keys = { up: false, down: false, left: false, right: false };
+
+    document.querySelectorAll('.dpad-btn').forEach((btn) => {
+      const dir = btn.dataset.dir;
+      const on = (e) => { e.preventDefault(); keys[dir] = true; btn.classList.add('active'); };
+      const off = (e) => { e.preventDefault(); keys[dir] = false; btn.classList.remove('active'); };
+      btn.addEventListener('mousedown', on);
+      btn.addEventListener('mouseup', off);
+      btn.addEventListener('mouseleave', off);
+      btn.addEventListener('touchstart', on, { passive: false });
+      btn.addEventListener('touchend', off, { passive: false });
+      btn.addEventListener('touchcancel', off, { passive: false });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w') keys.up = true;
+      if (e.key === 'ArrowDown' || e.key === 's') keys.down = true;
+      if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w') keys.up = false;
+      if (e.key === 'ArrowDown' || e.key === 's') keys.down = false;
+      if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+    });
+
+    const yashLines = [
+      'Ae kya bola tu?!',
+      'Meri chai kisne pee li?!',
+      'Aaja bhid le, pillow phenk dunga!',
+      'Bigg Boss yeh mere jootey chhupa raha hai!',
+      'Camera dekh raha hai warna bata deta!'
+    ];
+    const stanLines = [
+      'P-Town baby, hawa aane de!',
+      'Shemdi, mere chain ko haath mat laga!',
+      '80 hazar ke shoes hain, ghar jayega ismein!',
+      'Hatt! Main mummy ko bata dunga!',
+      'Bigg Boss mere ko ghar jaana hai!'
+    ];
+    const housemateLines = [
+      'Arey bhai ruk jao!',
+      'Chhodo yaar,Weekend par daant padegi!',
+      'No fighting bro, biryani thandi ho rahi!',
+      'Bigg Boss dekh rahe hain, camera on hai!'
+    ];
+
+    let state = {
+      tick: 0,
+      score: 0,
+      chaos: 50,
+      salmanActive: false,
+      salmanX: -120,
+      dialogueTimer: 0,
+      popups: [],
+      player: { x: 260, y: 510, walk: 0, speech: 'Main sabko shant karata hoon!', speechTimer: 120 },
+      yash: { x: 540, y: 470, punch: 0, speech: yashLines[0] },
+      stan: { x: 740, y: 470, punch: 0, speech: stanLines[0] },
+      housemates: [
+        { name: 'Shiv', x: 380, y: 420, shirt: '#0284c7', hair: '#18181b', speech: 'Arey ruk jao!', active: false },
+        { name: 'Priyanka', x: 910, y: 420, shirt: '#db2777', hair: '#271710', speech: 'Chhodo dono!', active: false },
+        { name: 'Abdu', x: 430, y: 575, shirt: '#65a30d', hair: '#27272a', speech: 'No fight bro!', active: false },
+        { name: 'Archana', x: 860, y: 575, shirt: '#ea580c', hair: '#18181b', speech: 'Adrak wali chai lo!', active: false }
+      ]
+    };
+
+    function spawnPopup(x, y, text, color = '#facc15') {
+      state.popups.push({ x, y, text, color, life: 42 });
+    }
+
+    function updateHUD() {
+      state.chaos = Math.max(0, Math.min(100, state.chaos));
+      scoreVal.textContent = state.score;
+      chaosFill.style.width = state.chaos + '%';
+    }
+
+    function triggerSalman() {
+      if (state.salmanActive) return;
+      state.salmanActive = true;
+      state.salmanX = -100;
+      state.chaos = 0;
+      state.score += 100;
+      spawnPopup(640, 220, 'SALMAN BHAI ENTRY!', '#facc15');
+      updateHUD();
+    }
+
+    document.getElementById('stopBtn').addEventListener('click', () => {
+      if (state.salmanActive) return;
+      const dist = Math.hypot(state.player.x - 640, state.player.y - 470);
+      state.chaos = Math.max(5, state.chaos - (dist < 230 ? 28 : 15));
+      state.score += dist < 230 ? 35 : 15;
+      state.player.speech = 'Arey bhai shant ho jao dono!';
+      state.player.speechTimer = 110;
+      state.housemates.forEach((h, i) => {
+        h.active = true;
+        h.speech = housemateLines[i % housemateLines.length];
+      });
+      setTimeout(() => state.housemates.forEach((h) => (h.active = false)), 1600);
+      spawnPopup(640, 320, 'RUK JAO!', '#22c55e');
+      updateHUD();
+    });
+
+    document.getElementById('chaiBtn').addEventListener('click', () => {
+      if (state.salmanActive) return;
+      state.chaos = Math.max(0, state.chaos - 22);
+      state.score += 25;
+      state.player.speech = 'Yeh lo garma-garam adrak chai, gussa thooko!';
+      state.player.speechTimer = 120;
+      state.yash.speech = 'Wah, adrak wali chai!';
+      state.stan.speech = 'Chai mast hai bro!';
+      spawnPopup(640, 300, 'CHAI BREAK!', '#38bdf8');
+      updateHUD();
+    });
+
+    document.getElementById('salmanBtn').addEventListener('click', triggerSalman);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.chaos = 50;
+      state.salmanActive = false;
+      state.salmanX = -100;
+      state.yash.speech = yashLines[0];
+      state.stan.speech = stanLines[0];
+      state.player.speech = 'Chalo phir se sabko sambhalte hain!';
+      state.player.speechTimer = 100;
+      updateHUD();
+    });
+
+    // Realistic-proportioned shaded 2.5D human character renderer
+    function drawHuman(x, y, opts) {
+      const {
+        name, shirt, pants = '#1e293b', skin = '#dca777', hair = '#18181b',
+        walk = 0, punch = 0, flip = false, sunglasses = false,
+        goldChain = false, speech = '', shock = false
+      } = opts;
+
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Soft floor shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 54, 28, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const legSwing = Math.sin(walk) * 8;
+
+      // Legs & Sneakers
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = pants;
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(-8, 12);
+      ctx.lineTo(-10 - legSwing * 0.4, 48);
+      ctx.moveTo(8, 12);
+      ctx.lineTo(10 + legSwing * 0.4, 48);
+      ctx.stroke();
+
+      // Sneakers
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(-16 - legSwing * 0.4, 46, 14, 6);
+      ctx.fillRect(4 + legSwing * 0.4, 46, 14, 6);
+
+      // Torso (Jacket / T-shirt with shoulder curve)
+      const torsoGrad = ctx.createLinearGradient(-18, -32, 18, 16);
+      torsoGrad.addColorStop(0, shirt);
+      torsoGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = torsoGrad;
+      ctx.beginPath();
+      ctx.roundRect(-18, -30, 36, 46, 8);
+      ctx.fill();
+
+      if (goldChain) {
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, -24, 9, 0.2, Math.PI - 0.2);
+        ctx.stroke();
+      }
+
+      // Arms
+      const reach = punch > 0 ? 26 * (flip ? -1 : 1) : 0;
+      ctx.strokeStyle = skin;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(-18, -24);
+      ctx.lineTo(-24 + (flip ? reach : 0), 2);
+      ctx.moveTo(18, -24);
+      ctx.lineTo(24 + (!flip ? reach : 0), 2);
+      ctx.stroke();
+
+      // Neck
+      ctx.fillStyle = skin;
+      ctx.fillRect(-5, -36, 10, 8);
+
+      // Head (realistic oval with shading)
+      const headGrad = ctx.createRadialGradient(-4, -56, 3, 0, -52, 20);
+      headGrad.addColorStop(0, '#f0c397');
+      headGrad.addColorStop(1, '#b87f4f');
+      ctx.fillStyle = headGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, -52, 15, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = hair;
+      ctx.beginPath();
+      ctx.ellipse(0, -63, 16, 10, 0, Math.PI, 0);
+      ctx.fill();
+
+      // Eyes / Sunglasses
+      if (sunglasses) {
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(-13, -57, 11, 6);
+        ctx.fillRect(2, -57, 11, 6);
+        ctx.fillRect(-2, -55, 4, 2);
+      } else {
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(-5, -53, shock ? 2.8 : 2, 0, Math.PI * 2);
+        ctx.arc(5, -53, shock ? 2.8 : 2, 0, Math.PI * 2);
+        ctx.fill();
+        // Mouth
+        ctx.strokeStyle = '#6b2d26';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (shock) {
+          ctx.arc(0, -43, 4, 0, Math.PI * 2);
+        } else {
+          ctx.moveTo(-4, -43);
+          ctx.lineTo(4, -43);
+        }
+        ctx.stroke();
+      }
+
+      // Nameplate
+      ctx.fillStyle = '#facc15';
+      ctx.font = '800 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(name, 0, 70);
+
+      // Speech Bubble
+      if (speech) {
+        ctx.font = '700 13px sans-serif';
+        const w = ctx.measureText(speech).width + 22;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -104, w, 26, 8);
+        ctx.fill();
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#111';
+        ctx.fillText(speech, 0, -87);
+      }
+
+      ctx.restore();
+    }
+
+    function drawLivingRoom() {
+      // Wall
+      const wallGrad = ctx.createLinearGradient(0, 0, 0, 380);
+      wallGrad.addColorStop(0, '#271e1b');
+      wallGrad.addColorStop(1, '#3d2c26');
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(0, 0, canvas.width, 380);
+
+      // Bigg Boss Eye on Wall
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(640, 125, 110, 52, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.5)';
+      ctx.beginPath();
+      ctx.arc(640, 125, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Kitchen / Chai Counter (Left)
+      ctx.fillStyle = '#573b26';
+      ctx.fillRect(40, 270, 200, 110);
+      ctx.fillStyle = '#d6d3d1';
+      ctx.fillRect(36, 262, 208, 12);
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('KITCHEN & CHAI', 84, 250);
+
+      // Luxury Sofa (Right)
+      ctx.fillStyle = '#7f1d1d';
+      ctx.beginPath();
+      ctx.roundRect(1000, 285, 220, 85, 12);
+      ctx.fill();
+      ctx.fillStyle = '#991b1b';
+      ctx.fillRect(1010, 265, 200, 28);
+
+      // Polished Marble Floor
+      const floorGrad = ctx.createLinearGradient(0, 380, 0, 720);
+      floorGrad.addColorStop(0, '#362c28');
+      floorGrad.addColorStop(1, '#1a1513');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, 380, canvas.width, 340);
+
+      // Carpet in center
+      ctx.fillStyle = 'rgba(180, 83, 9, 0.25)';
+      ctx.beginPath();
+      ctx.roundRect(360, 420, 560, 200, 18);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.3)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function update() {
+      state.tick += 1;
+
+      // Player movement anywhere in 16:9 room
+      let dx = 0, dy = 0;
+      if (keys.up) dy -= 4.5;
+      if (keys.down) dy += 4.5;
+      if (keys.left) dx -= 4.5;
+      if (keys.right) dx += 4.5;
+      if (dx !== 0 || dy !== 0) state.player.walk += 0.28;
+
+      state.player.x = Math.max(50, Math.min(1230, state.player.x + dx));
+      state.player.y = Math.max(380, Math.min(640, state.player.y + dy));
+      if (state.player.speechTimer > 0) state.player.speechTimer -= 1;
+
+      // Periodic comedy dialogues & slapstick fight
+      if (!state.salmanActive) {
+        if (state.tick % 110 === 0) {
+          state.yash.speech = yashLines[Math.floor(Math.random() * yashLines.length)];
+          state.stan.speech = stanLines[Math.floor(Math.random() * stanLines.length)];
+        }
+        if (state.tick % 50 === 0) {
+          state.yash.punch = 14;
+          state.stan.punch = 14;
+          spawnPopup(640, 360, ['DHISHUM!', 'PILLOW HIT!', 'PATAK!'][Math.floor(Math.random() * 3)], '#ef4444');
+          state.chaos = Math.min(100, state.chaos + 3);
+          if (state.chaos >= 96) triggerSalman();
+          updateHUD();
+        }
+        if (state.yash.punch > 0) state.yash.punch -= 1;
+        if (state.stan.punch > 0) state.stan.punch -= 1;
+      } else {
+        state.salmanX += (640 - state.salmanX) * 0.08;
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawLivingRoom();
+
+      // Housemates trying to stop the fight
+      state.housemates.forEach((h, i) => {
+        const tx = h.active ? (i % 2 === 0 ? 465 : 815) : (i % 2 === 0 ? 370 : 910);
+        h.x += (tx - h.x) * 0.1;
+        drawHuman(h.x, h.y, {
+          name: h.name,
+          shirt: h.shirt,
+          hair: h.hair,
+          walk: h.active ? state.tick * 0.3 : 0,
+          flip: i % 2 === 1,
+          speech: h.active ? h.speech : ''
+        });
+      });
+
+      // Player (सतीश)
+      drawHuman(state.player.x, state.player.y, {
+        name: 'सतीश (You)',
+        shirt: '#16a34a',
+        hair: '#18181b',
+        walk: state.player.walk,
+        speech: state.player.speechTimer > 0 ? state.player.speech : ''
+      });
+
+      if (!state.salmanActive) {
+        const clash = Math.sin(state.tick * 0.18) * 32;
+        const bounce = Math.abs(Math.sin(state.tick * 0.18)) * 6;
+        drawHuman(560 + clash, 470 - bounce, {
+          name: 'Yash D',
+          shirt: '#dc2626',
+          hair: '#18181b',
+          punch: state.yash.punch,
+          speech: state.yash.speech
+        });
+        drawHuman(720 - clash, 470 - bounce, {
+          name: 'MC Stan',
+          shirt: '#7c3aed',
+          hair: '#eab308',
+          goldChain: true,
+          punch: state.stan.punch,
+          flip: true,
+          speech: state.stan.speech
+        });
+      } else {
+        drawHuman(470, 470, {
+          name: 'Yash D',
+          shirt: '#dc2626',
+          shock: true,
+          speech: 'Sorry Bhai!'
+        });
+        drawHuman(810, 470, {
+          name: 'MC Stan',
+          shirt: '#7c3aed',
+          hair: '#eab308',
+          goldChain: true,
+          flip: true,
+          shock: true,
+          speech: 'Maaf karo Bhai!'
+        });
+
+        // Salman Khan Spotlight
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(state.salmanX, 0);
+        ctx.lineTo(state.salmanX - 130, 560);
+        ctx.lineTo(state.salmanX + 130, 560);
+        ctx.closePath();
+        ctx.fill();
+
+        drawHuman(state.salmanX, 465, {
+          name: 'SALMAN KHAN',
+          shirt: '#111827',
+          sunglasses: true,
+          speech: 'मैं मम्मी आ जाओ क्या?!'
+        });
+      }
+
+      // Comic Popups
+      state.popups.forEach((p) => {
+        ctx.save();
+        ctx.font = '900 24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 4;
+        ctx.strokeText(p.text, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+        p.y -= 1.2;
+        p.life -= 1;
+      });
+      state.popups = state.popups.filter((p) => p.life > 0);
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    updateHUD();
+    loop();
+  </script>
+</body>
+</html>
